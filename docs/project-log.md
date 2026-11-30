@@ -1,0 +1,39 @@
+# Project Log
+
+Chronological record of progress, observations, and completed work. Add entries as experiments occur; distinguish measured results from assumptions and plans.
+
+## 2026-11-30 — Project kickoff and Phase 1 procurement
+
+### Progress
+- Established phased roadmap from single-gate validation through multi-gate speed-trap operation.
+- Created the initial GitHub documentation repository.
+- Ordered initial Phase 1 hardware.
+
+### Ordered hardware
+- Three ESP32-C3 development boards (Teyleten Robot ESP32-C3 Supermini listing).
+- Five VL53L0X ToF sensor breakout modules (Qoroos GY-VL53L0XV2 listing).
+- Breadboard and jumper-wire kit (four breadboards).
+- One USB-C cable rated for USB4/Thunderbolt 4 data and power.
+
+The shopping cart showed delivery estimates for Wednesday, December 2, 2026 for the cable and sensors, and a Tuesday, December 1, 2026 delivery window for the ESP32 and breadboard kit. These are checkout estimates, not confirmed delivery receipts.
+
+### Initial electrical approach
+- Use USB power for Phase 1.
+- Power the sensor from the ESP32-C3 board's 3.3V rail, subject to confirming the exact breakout pinout and circuitry when received.
+- Connect sensor over I²C.
+- Do not add a separate regulator, resistors, or capacitors initially. Inspect the actual breakout for onboard I²C pull-ups and decoupling; add components only if the circuit or measurements warrant them.
+
+### Open questions
+- Confirm exact ESP32-C3 board pinout and available GPIOs.
+- Inspect generic VL53L0X breakout for regulator, level shifting, pull-ups, and header installation.
+- Confirm whether headers need soldering.
+- Determine sensor sampling behavior and useful distance/noise characteristics for actual RC vehicles and gate geometry.
+- Establish reliable crossing detection and re-arm behavior.
+
+### Next milestone
+1. Inspect boards and solder headers if necessary.
+2. Identify the ESP32-C3 USB interface and flash a minimal test program.
+3. Wire the VL53L0X to 3.3V, GND, SDA, and SCL after checking board labels/pinout.
+4. Verify I²C device detection.
+5. Log raw distance readings with no detection logic initially.
+6. Record test conditions, sampling configuration, and observed readings.
