@@ -15,7 +15,7 @@ Chronological record of progress, observations, and completed work. Add entries 
 - Breadboard and jumper-wire kit (four breadboards).
 - One USB-C cable rated for USB4/Thunderbolt 4 data and power.
 
-The shopping cart showed delivery estimates for Wednesday, December 2, 2026 for the cable and sensors, and a Tuesday, December 1, 2026 delivery window for the ESP32 and breadboard kit. These are checkout estimates, not confirmed delivery receipts.
+The cart snapshot displayed Wednesday, December 2, 2026 for the cable and sensors, and a Tuesday, December 1, 2026 delivery window for the ESP32 boards and breadboard kit. The user reports the placed order should arrive Wednesday, December 2. Treat the carrier/order tracking as authoritative for final delivery.
 
 ### Initial electrical approach
 - Use USB power for Phase 1.
