@@ -35,6 +35,19 @@ For the first test, use short breadboard wires and a conservative I²C clock rat
 
 Start with the development board and sensor breakout's onboard capacitors. No extra capacitor is currently required for initial bring-up. If measurements indicate supply dips or noise, try a local 10 µF capacitor across sensor supply and ground, observing polarity for polarized parts. Additional bulk capacitance should be justified by measured behavior.
 
+## Mechanical impact and collision considerations
+
+The gate/arch or other structure placed on or beside the track is expected to be exposed to accidental RC vehicle impacts. This is a future design concern, not part of the current breadboard bring-up.
+
+When the physical gate concept is developed, evaluate:
+- Structural resilience, flexibility, breakaway behavior, stability, and how the structure behaves when struck.
+- Protection and mounting of the sensor, wiring, battery, and electronics.
+- Whether an impact, displacement, or toppled gate needs to be detected and reported to the controller.
+- How to distinguish an impact/structure-fault indication from a normal vehicle-crossing timing event.
+- How the gate should recover or be re-armed after an impact.
+
+No impact sensor, mechanism, or event protocol has been selected. Do not add hardware for this until the mechanical concept and operational requirements are clearer.
+
 ## Assembly checks
 
 - Verify module pin labels and orientation.
