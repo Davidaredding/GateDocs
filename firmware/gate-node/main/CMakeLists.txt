@@ -1,2 +1,5 @@
-idf_component_register(SRCS "blink_example_main.c"
-                       INCLUDE_DIRS ".")
+idf_component_register(
+    SRCS "app_main.c"
+    INCLUDE_DIRS "."
+    PRIV_REQUIRES console esp_driver_ledc esp_driver_gpio
+)
