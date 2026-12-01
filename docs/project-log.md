@@ -2,6 +2,14 @@
 
 Chronological record of progress, observations, and completed work. Add entries as experiments occur; distinguish measured results from assumptions and plans.
 
+## 2026-12-01 — Impact/collision consideration captured
+
+Raised a future requirement to account for inevitable RC vehicle impacts with the gate/arch or other structure placed on/along the track.
+
+The eventual design may need to tolerate impacts and potentially detect/report an impact, displacement, or toppled structure. This should be distinguishable from a normal vehicle-crossing timing event.
+
+No implementation approach or sensor has been selected. This is recorded for future mechanical and system design, not added to the Phase 1 work scope.
+
 ## 2026-11-30 — Project kickoff and Phase 1 procurement
 
 ### Progress
