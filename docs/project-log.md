@@ -2,6 +2,29 @@
 
 Chronological record of progress, observations, and completed work. Add entries as experiments occur; distinguish measured results from assumptions and plans.
 
+## 2026-12-01 — First ESP-IDF build and Wokwi simulation
+
+### Completed
+- Installed ESP-IDF 6.1.1 using the ESP-IDF Installation Manager.
+- Created the native ESP-IDF `gate-node` project targeting `esp32c3` from Espressif's blink example.
+- Configured the example through Menuconfig: GPIO LED mode, GPIO4, 500 ms blink period.
+- Successfully built the project.
+- Added Wokwi project configuration and an ESP32-C3 DevKitM-1 simulation diagram.
+- Successfully ran the compiled ESP-IDF firmware in Wokwi, blinking an external red LED through a 220-ohm series resistor on GPIO4.
+
+### Significance
+The same native ESP-IDF build output runs in the Wokwi simulation; no separate Arduino sketch or simulator-specific application implementation was needed.
+
+### Current development setup
+- ESP-IDF 6.1.1
+- VS Code with Espressif ESP-IDF and Wokwi extensions
+- ESP32-C3 target
+- Wokwi external LED circuit on GPIO4
+- Project source located under `firmware/gate-node`
+
+### Next milestone
+Replace the example blink application with the first project-specific firmware skeleton, then introduce a simulated distance-measurement source so detection logic can be developed independently of the physical VL53L0X driver.
+
 ## 2026-12-01 — Impact/collision consideration captured
 
 Raised a future requirement to account for inevitable RC vehicle impacts with the gate/arch or other structure placed on/along the track.
