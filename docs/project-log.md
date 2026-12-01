@@ -2,6 +2,22 @@
 
 Chronological record of progress, observations, and completed work. Add entries as experiments occur; distinguish measured results from assumptions and plans.
 
+## 2026-12-01 — LED PWM and interactive Console REPL working in Wokwi
+
+### Completed
+- Replaced the basic blink loop with LEDC PWM output on GPIO4.
+- Configured 5 kHz PWM with 10-bit duty resolution.
+- Added an ESP-IDF Console REPL over standard I/O.
+- Registered an `led` command with `on`, `off`, `duty <0-100>`, and `status` subcommands.
+- Verified command input and device output in the Wokwi serial monitor.
+- Confirmed that the LED can be switched on/off and its duty cycle adjusted interactively.
+
+### Significance
+The project now has a bidirectional, host-driven test interface. This is intended to become a reusable development facility for injecting sensor scenarios and observing firmware behavior, not merely an LED demonstration.
+
+### Next milestone
+Keep the Console REPL pattern, replace the LED demo with the gate firmware skeleton, and introduce a mock distance source plus controlled test scenarios. Use those scenarios to exercise detection behavior before integrating the physical VL53L0X driver.
+
 ## 2026-12-01 — First ESP-IDF build and Wokwi simulation
 
 ### Completed
@@ -21,9 +37,6 @@ The same native ESP-IDF build output runs in the Wokwi simulation; no separate A
 - ESP32-C3 target
 - Wokwi external LED circuit on GPIO4
 - Project source located under `firmware/gate-node`
-
-### Next milestone
-Replace the example blink application with the first project-specific firmware skeleton, then introduce a simulated distance-measurement source so detection logic can be developed independently of the physical VL53L0X driver.
 
 ## 2026-12-01 — Impact/collision consideration captured
 
