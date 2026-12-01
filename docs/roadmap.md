@@ -1,7 +1,7 @@
 # Project Roadmap
 
 **Status:** Working baseline, version 0.1  
-**Last updated:** November 30, 2026
+**Last updated:** December 1, 2026
 
 ## Project concept
 
@@ -106,6 +106,12 @@ Exit criteria:
 - Time synchronization is adequate for intended use.
 - Multiple vehicles/users and outdoor conditions have been tested.
 
+## Future design consideration — Gate impact/collision detection
+
+The physical gate or arch placed on/along the track may inevitably be struck by an RC vehicle. The design should eventually consider both physical impact tolerance and whether impacts, displacement, or a knocked-over gate should be detected and reported.
+
+This is a recognized future requirement, **not a Phase 1 implementation task**. The sensing method, mechanical design, event semantics, and recovery behavior remain open. Any eventual impact indication should be distinguishable from a normal vehicle-crossing/timing event.
+
 ## Phase 5 and beyond — Expansion
 
 Potential future features, not current commitments:
@@ -118,6 +124,7 @@ Potential future features, not current commitments:
 - Diagnostics, battery telemetry, and OTA firmware updates.
 - Data export or cloud features if useful.
 - Multi-racer support, health monitoring, and automatic discovery.
+- Impact/collision reporting for gates or track-side structures, after the physical design and detection requirements are better understood.
 
 ## Phase summary
 
