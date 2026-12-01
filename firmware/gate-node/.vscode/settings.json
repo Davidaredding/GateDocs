@@ -31,6 +31,6 @@
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=e:\\projects\\RC Gates\\firmware\\gate-node\\build"
+    "--compile-commands-dir=${workspaceFolder}/build"
   ]
 }
