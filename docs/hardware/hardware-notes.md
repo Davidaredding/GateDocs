@@ -1,12 +1,30 @@
 # Hardware Notes
 
-**Status:** Initial prototype plan; verify against received hardware before wiring.
+**Status:** Phase 1 board bring-up complete; sensor wiring and breakout inspection remain to be recorded.
 
 ## Phase 1 topology
 
 One ESP32-C3 development board and one VL53L0X ToF breakout on a solderless breadboard, powered by USB.
 
-### Initial connections
+### Development board and USB
+
+The physical development board in use is an ESP32-C3 SuperMini from the ordered Teyleten Robot listing. The firmware target is `esp32c3`.
+
+The board has been flashed and an interactive ESP-IDF Console REPL has been verified over the native USB Serial/JTAG interface. The primary console output channel is configured as USB Serial/JTAG in ESP-IDF Menuconfig:
+
+`Component config → ESP-STDIO → Channel for console output → USB Serial/JTAG Controller`
+
+Do not infer GPIO assignments from another ESP32-C3 board variant. Confirm the actual board labels/pinout before wiring the sensor or assigning peripheral pins.
+
+### Onboard LED — unverified
+
+The Wokwi exercise used an ESP32-C3 DevKitM-1 with a separate external LED on GPIO4. This is a simulator circuit, not evidence of the physical SuperMini onboard LED connection.
+
+GPIO8 and active-low operation are common in some ESP32-C3 SuperMini designs, but the specific board's LED connection, polarity, and assembly have not been confirmed. Treat the onboard LED as unavailable until tested or verified against the exact board revision/schematic. Do not hard-code GPIO8 or assume active-low behavior based only on generic board descriptions.
+
+LED control should be encapsulated in a dedicated component. Board-specific GPIO and polarity belong in that component's configuration, not in the application command handler or sensor logic.
+
+## Initial sensor connections
 
 | ESP32-C3 board | VL53L0X breakout |
 |---|---|
@@ -57,7 +75,7 @@ No impact sensor, mechanism, or event protocol has been selected. Do not add har
 - Keep first wiring short.
 - Do not connect a 5V logic signal to ESP32 GPIO.
 
-## Record during bring-up
+## Record during sensor bring-up
 
 - Exact board markings/revision and pinout reference.
 - Exact breakout markings and visible components.
