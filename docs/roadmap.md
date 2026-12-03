@@ -1,7 +1,7 @@
 # Project Roadmap
 
-**Status:** Working baseline, version 0.1  
-**Last updated:** December 1, 2026
+**Status:** Working baseline, version 0.2  
+**Last updated:** December 3, 2026
 
 ## Project concept
 
@@ -17,25 +17,43 @@ Phases isolate technical risk and may overlap or iterate as test results warrant
 
 **Configuration:** One gate, USB powered.
 
-Hardware:
+### Current progress
+
+- ESP-IDF 6.1.1 environment configured for the ESP32-C3 target.
+- Physical ESP32-C3 SuperMini successfully flashed.
+- Interactive ESP-IDF Console REPL verified over native USB Serial/JTAG.
+- LED PWM and REPL behavior previously verified in Wokwi using an ESP32-C3 DevKitM-1 with an external GPIO4 LED.
+- Physical SuperMini onboard LED pin, wiring, and polarity are not yet confirmed.
+- VL53L0X acquisition and raw measurement characterization remain the next core hardware milestones.
+
+### Hardware
+
 - ESP32-C3 development board.
 - VL53L0X ToF sensor breakout.
 - Breadboard and jumper wires.
 - USB data/power cable and known-good USB source.
 - Optional breadboard power supply is not currently required.
 
-Firmware and experiments:
-- Establish firmware skeleton and reliable programming/serial workflow.
-- Verify I²C communication.
-- Collect continuous raw distance readings and log them.
-- Experiment with sampling rate, thresholds, filtering, hysteresis, event debounce, and re-arm logic.
-- Build repeatable test harness and serial diagnostics.
+### Firmware and experiments
 
-Physical gate:
+- Establish a small firmware skeleton with good component separation.
+- Keep `main` as the application composition root; it should initialize components and connect their public interfaces.
+- Keep LED control in a dedicated component rather than in `main` or a console implementation.
+- Introduce a distance-source interface with the physical VL53L0X as the first implementation.
+- Collect continuous raw distance readings and report sensor status.
+- Characterize signal quality, sampling behavior, and target geometry before implementing crossing detection.
+- Add a separate gate-detection component when the measurement behavior is understood.
+- Use the ESP-IDF Console REPL as a practical development interface. Defer a generalized command-binding framework until the core sensor path is working.
+
+The initial component direction is recorded in [ADR-005](decisions/adr-005-phase-1-firmware-component-boundaries.md). The deferred command-binding design is recorded in [ADR-006](decisions/adr-006-command-binding-framework.md).
+
+### Physical gate
+
 - Gate structure will be designed and 3D printed by the project owner.
 - Explore sensor height, angle, placement, gate width, mounting, electronics location, wiring, and impact protection.
 
-Exit criteria:
+### Exit criteria
+
 - Sensor communicates reliably and produces usable measurements.
 - Vehicle passages can be detected at expected speeds and geometry.
 - Detection produces one event per crossing, not repeated triggers.
@@ -56,7 +74,8 @@ Candidate direction:
 
 Measure the actual load profile before choosing battery capacity or final regulator hardware. Consider radio transmit peaks as well as average consumption.
 
-Exit criteria:
+### Exit criteria
+
 - Gate runs from its battery without unstable behavior or resets.
 - Runtime is measured under representative operation.
 - Charging or pack-swapping procedure is practical.
@@ -81,7 +100,8 @@ Software concerns:
 
 A conceptual event may include `gate_id`, `event_id`, timestamp, `event_type`, and battery voltage (`battery_mv`). This schema is illustrative, not finalized.
 
-Exit criteria:
+### Exit criteria
+
 - Two gates operate independently and communicate with the controller.
 - Events carry the correct gate identity.
 - Duplicate messages are handled safely.
@@ -99,7 +119,8 @@ Speed is calculated from known trap distance and elapsed time: `v = d / t`.
 
 Engineering topics include timestamp accuracy, clock drift and synchronization, sensor latency and trigger repeatability, distance measurement, vehicle trajectory, and the tradeoff between gate-local and controller timestamps.
 
-Exit criteria:
+### Exit criteria
+
 - Three gates operate concurrently.
 - Gate IDs and roles/configuration work.
 - Section and speed-trap timing are repeatable.
@@ -138,4 +159,4 @@ Potential future features, not current commitments:
 
 ## Immediate focus
 
-Complete Phase 1 with one breadboard prototype. Prioritize raw VL53L0X distance data, detection experiments, and physical gate geometry. Do not buy or design the final battery, radio network, or custom PCB until their respective phases.
+Build the minimum Phase 1 vertical slice with clear component boundaries. Bring up the VL53L0X, expose raw measurements through a small distance-source interface, and record actual sensor behavior. Do not implement the detection algorithm, mock framework, battery system, radio network, or custom PCB ahead of the evidence needed to justify them.
