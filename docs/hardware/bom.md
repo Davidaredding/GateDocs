@@ -1,16 +1,16 @@
 # Bill of Materials
 
-**Status:** Phase 1 procurement placed; later-phase items are planning candidates only.  
-**Last updated:** November 30, 2026
+**Status:** Initial Phase 1 procurement received; later-phase items are planning candidates only.  
+**Last updated:** December 3, 2026
 
-## Phase 1 — Ordered
+## Phase 1 — Received
 
 | Item | Description / selected listing | Qty | Status | Notes |
 |---|---|---:|---|---|
-| ESP32 development board | Teyleten Robot ESP32-C3 Supermini development board | 3 | Ordered | Initial firmware platform; confirm exact board pinout and USB interface on arrival. |
-| ToF sensor breakout | Qoroos GY-VL53L0XV2 VL53L0X 940 nm module | 5 | Ordered | Generic breakout; inspect regulator, level shifters, pull-ups, pin labels, and headers. |
-| Breadboard / jumper kit | Yakomon solderless breadboard and jumper-wire kit, four boards | 1 kit | Ordered | Listing indicates multiple 830/400 tie-point boards and jumper wires. Verify contents. |
-| USB cable | Silkland USB4 / Thunderbolt 4 USB-C cable, 4 ft | 1 | Ordered | Intended for data/programming and power; verify compatibility with board. |
+| ESP32 development board | Teyleten Robot ESP32-C3 Supermini development board | 3 | Received | One board has been flashed and used to verify the interactive USB Serial/JTAG REPL. Exact onboard LED wiring remains unverified. |
+| ToF sensor breakout | Qoroos GY-VL53L0XV2 VL53L0X 940 nm module | 5 | Received | Generic breakout; inspect regulator, level shifters, pull-ups, pin labels, and headers before wiring. Sensor operation not yet verified. |
+| Breadboard / jumper kit | Yakomon solderless breadboard and jumper-wire kit, four boards | 1 kit | Received | Verify exact contents as used. |
+| USB cable | Silkland USB4 / Thunderbolt 4 USB-C cable, 4 ft | 1 | Received | Used for board programming and native USB Serial/JTAG REPL. |
 
 ## Existing tools / assumed available
 
