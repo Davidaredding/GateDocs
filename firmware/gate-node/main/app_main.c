@@ -4,13 +4,13 @@
 #include <string.h>
 #include <errno.h>
 
-#include "esp_console.h"
 #include "driver/ledc.h"
 #include "driver/gpio.h"
 #include "esp_err.h"
 #include "esp_log.h"
+#include "dev_console.h"
 
-#define LED_GPIO            GPIO_NUM_4
+#define LED_GPIO            GPIO_NUM_8
 #define LEDC_MODE           LEDC_LOW_SPEED_MODE
 #define LEDC_TIMER          LEDC_TIMER_0
 #define LEDC_CHANNEL        LEDC_CHANNEL_0
@@ -45,8 +45,6 @@ static void configure_led_pwm(void)
 
     ESP_ERROR_CHECK(ledc_channel_config(&channel_config));
 }
-
-
 
 static esp_err_t set_led_duty_percent(unsigned int percent)
 {
@@ -111,30 +109,22 @@ static int cmd_led(int argc, char **argv)
     return 0;
 }
 
-static const esp_console_cmd_t led_command = {
-    .command = "led",
-    .help = "Control LED brightness",
-    .hint = "<on|off|duty 0-100|status>",
-    .func = &cmd_led,
-};
 
-static void start_console(void){
-    esp_console_repl_config_t repl_config = ESP_CONSOLE_REPL_CONFIG_DEFAULT();
 
-    repl_config.prompt = "gate > ";
-    repl_config.max_cmdline_length = 128;
-    esp_console_repl_t *repl = NULL;
+void app_main(void){
 
-    ESP_ERROR_CHECK(esp_console_register_help_command());
-    ESP_ERROR_CHECK(esp_console_cmd_register(&led_command));
-    ESP_ERROR_CHECK(esp_console_new_repl_stdio(&repl_config,&repl));
-    ESP_ERROR_CHECK(esp_console_start_repl(repl));
-
-}
-
-void app_main(void)
-{
     configure_led_pwm();
-    ESP_LOGI(TAG,"LED PWM Initiazlied");
-    start_console();
+    ESP_ERROR_CHECK(dev_console_init());
+    ESP_ERROR_CHECK(dev_console_register_command("led","Control LED brightness","<on|off|duty|status>",cmd_led));
+    ESP_ERROR_CHECK(dev_console_start());
+
+    
+
+
+    // Init app
+    // Init Distance Read
+    // Init Detection
+    // Init cmd handler
+    // Init Reporting
+    // Start Engine
 }
