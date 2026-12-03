@@ -2,9 +2,23 @@
 
 **Goal:** Establish reliable raw sensing and vehicle-crossing detection with one USB-powered ESP32-C3 and one VL53L0X breakout.
 
+## Current test status
+
+| Test | Status | Notes |
+|---|---|---|
+| T0 — Hardware inspection | In progress | ESP32-C3 SuperMini is in use; record exact board revision/pinout and inspect the VL53L0X breakout before wiring. |
+| T1 — ESP32 programming and serial | Passed | Physical board flashed; interactive ESP-IDF Console REPL verified over native USB Serial/JTAG. |
+| T2 — I²C and sensor communication | Not started | Sensor wiring and I²C detection remain. |
+| T3 — Baseline characterization | Not started | Requires valid sensor measurements. |
+| T4 — Sampling and detection experiments | Not started | Detection follows raw measurement characterization. |
+| T5 — Gate geometry prototype | Not started | Physical geometry to be designed and printed by the project owner. |
+
+The Wokwi LED/PWM exercise is a development smoke test, not a Phase 1 sensor test. Its GPIO4 external LED circuit does not establish the physical SuperMini onboard LED pin or polarity.
+
 ## T0 — Hardware inspection
-- Photograph and record ESP32-C3 board and sensor breakout.
-- Identify board revision, GPIO labels, USB interface, and sensor pin labels.
+
+- Record ESP32-C3 board markings/revision and pinout reference.
+- Identify GPIO labels, USB interface, and sensor pin labels.
 - Inspect onboard regulator, level-shifting, pull-up, and decoupling components where identifiable.
 - Check whether headers are installed; solder if required.
 - Confirm breadboard and jumper-wire types.
@@ -12,13 +26,16 @@
 **Pass condition:** Hardware identity and safe wiring are understood.
 
 ## T1 — ESP32 programming and serial
-- Install/select a suitable ESP32-C3 board target in the development environment.
-- Flash a minimal program.
-- Confirm serial output is stable across reset and reconnect.
 
-**Pass condition:** Repeatable firmware upload and serial diagnostics.
+- Use the ESP32-C3 target in the ESP-IDF development environment.
+- Flash a minimal program.
+- Configure the primary standard-I/O console for USB Serial/JTAG when using the board's native USB Serial/JTAG connection.
+- Confirm serial output and interactive input are stable across reset and reconnect.
+
+**Pass condition:** Repeatable firmware upload and bidirectional serial diagnostics.
 
 ## T2 — I²C and sensor communication
+
 - Wire 3.3V, GND, SDA, and SCL after confirming pinout.
 - Run an I²C scan or sensor library initialization.
 - Record detected address and initialization result.
